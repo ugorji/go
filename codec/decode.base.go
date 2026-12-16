@@ -822,6 +822,13 @@ func (x decNegintPosintFloatNumberHelper) float64TryInteger(cbor bool) float64 {
 
 func decNegintPosintFloatNumberHelperInt64v(ui uint64, neg, incrIfNeg bool) (i int64) {
 	if neg && incrIfNeg {
+		if ui == math.MaxUint64 {
+			// RFC 8949 section 3.1 allows a negative integer of magnitude
+			// 2^64, which is one below math.MinInt64 and cannot be
+			// represented as int64. Incrementing here would wrap to zero and
+			// decode the value as 0.
+			halt.errorUint("uint64 to int64 overflow: ", ui)
+		}
 		ui++
 	}
 	i = chkOvf.SignedIntV(ui)
