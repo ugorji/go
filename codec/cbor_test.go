@@ -675,3 +675,28 @@ func TestCborLargeStruct(t *testing.T) {
 func TestCborSliceDecodeVariants(t *testing.T) {
 	doTestSliceDecodeVariants(t, testCborH)
 }
+
+func TestCborNegativeIntOutOfRange(t *testing.T) {
+	if !testRecoverPanicToErr {
+		t.Skip(testSkipIfNotRecoverPanicToErrMsg)
+	}
+	var h Handle = testCborH
+	defer testSetup(t, &h)()
+
+	// RFC 8949 appendix A: 3bffffffffffffffff is -18446744073709551616, one
+	// below math.MinInt64. It cannot be represented as int64, and used to
+	// decode as 0 without an error.
+	var out interface{}
+	if err := testUnmarshal(&out, []byte("\x3b\xff\xff\xff\xff\xff\xff\xff\xff"), h); err == nil {
+		t.Fatalf("expected an overflow error, got value %v", out)
+	}
+
+	// The smallest negative integer that does fit must still decode.
+	out = nil
+	if err := testUnmarshal(&out, []byte("\x3b\x7f\xff\xff\xff\xff\xff\xff\xff"), h); err != nil {
+		t.Fatalf("unexpected error decoding math.MinInt64: %v", err)
+	}
+	if out != int64(math.MinInt64) {
+		t.Fatalf("expected %v, got %v", int64(math.MinInt64), out)
+	}
+}
