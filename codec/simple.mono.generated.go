@@ -1690,11 +1690,12 @@ func (d *decoderSimpleBytes) kInterface(f *decFnInfo, rv reflect.Value) {
 
 	canDecode, _ := isDecodeable(rvn)
 
-	if !canDecode {
+	if !canDecode || !rvn.CanSet() {
 		rvn2 := d.oneShotAddrRV(rvn.Type(), rvn.Kind())
 		rvSetDirect(rvn2, rvn)
 		rvn = rvn2
 	}
+
 
 	d.decodeValue(rvn, nil)
 	rvSetIntf(rv, rvn)
@@ -5465,7 +5466,7 @@ func (d *decoderSimpleIO) kInterface(f *decFnInfo, rv reflect.Value) {
 
 	canDecode, _ := isDecodeable(rvn)
 
-	if !canDecode {
+	if !canDecode || !rvn.CanSet() {
 		rvn2 := d.oneShotAddrRV(rvn.Type(), rvn.Kind())
 		rvSetDirect(rvn2, rvn)
 		rvn = rvn2

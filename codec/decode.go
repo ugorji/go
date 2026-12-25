@@ -339,8 +339,14 @@ func (d *decoder[T]) kInterface(f *decFnInfo, rv reflect.Value) {
 	// Note: interface{} is settable, but underlying type may not be.
 	// Consequently, we MAY have to allocate a value (containing the underlying value),
 	// decode into it, and reset the interface to that new value.
+	//
+	// A non-nil slice/map held in an unaddressable interface (e.g. a map value
+	// re-decoded when its key repeats) is decodeable per isDecodeable, but the
+	// container cannot be trimmed to the newly decoded length, leaving stale
+	// bytes or entries from the previous value. Route it through an addressable
+	// value as well, so the container decode can rebuild and re-set it.
 
-	if !canDecode {
+	if !canDecode || !rvn.CanSet() {
 		rvn2 := d.oneShotAddrRV(rvn.Type(), rvn.Kind())
 		rvSetDirect(rvn2, rvn)
 		rvn = rvn2
