@@ -2796,7 +2796,7 @@ func (d *decoderMsgpackBytes) decodeBytesInto(out []byte, mustFit bool) (v []byt
 func (d *decoderMsgpackBytes) rawBytes() (v []byte) {
 
 	v = d.d.nextValueBytes()
-	if d.bytes && !d.h.ZeroCopy {
+	if !d.bytes || !d.h.ZeroCopy {
 		vv := make([]byte, len(v))
 		copy(vv, v)
 		v = vv
@@ -6821,7 +6821,7 @@ func (d *decoderMsgpackIO) decodeBytesInto(out []byte, mustFit bool) (v []byte, 
 func (d *decoderMsgpackIO) rawBytes() (v []byte) {
 
 	v = d.d.nextValueBytes()
-	if d.bytes && !d.h.ZeroCopy {
+	if !d.bytes || !d.h.ZeroCopy {
 		vv := make([]byte, len(v))
 		copy(vv, v)
 		v = vv

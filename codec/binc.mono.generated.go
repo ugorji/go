@@ -2795,7 +2795,7 @@ func (d *decoderBincBytes) decodeBytesInto(out []byte, mustFit bool) (v []byte, 
 func (d *decoderBincBytes) rawBytes() (v []byte) {
 
 	v = d.d.nextValueBytes()
-	if d.bytes && !d.h.ZeroCopy {
+	if !d.bytes || !d.h.ZeroCopy {
 		vv := make([]byte, len(v))
 		copy(vv, v)
 		v = vv
@@ -6874,7 +6874,7 @@ func (d *decoderBincIO) decodeBytesInto(out []byte, mustFit bool) (v []byte, sta
 func (d *decoderBincIO) rawBytes() (v []byte) {
 
 	v = d.d.nextValueBytes()
-	if d.bytes && !d.h.ZeroCopy {
+	if !d.bytes || !d.h.ZeroCopy {
 		vv := make([]byte, len(v))
 		copy(vv, v)
 		v = vv

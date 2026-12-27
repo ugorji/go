@@ -51,3 +51,22 @@ func TestGH417(t *testing.T) {
 
 	wg.Wait()
 }
+
+func TestGH450(t *testing.T) {
+	var h MsgpackHandle
+	var b []byte
+	NewEncoderBytes(&b, &h).MustEncode(struct {
+		Payload map[string]string
+		Type    string
+	}{map[string]string{"k": "v"}, "event"})
+
+	var want, got struct {
+		Payload Raw
+		Type    string
+	}
+	NewDecoderBytes(b, &h).MustDecode(&want)
+	NewDecoder(bytes.NewReader(b), &h).MustDecode(&got)
+	if !bytes.Equal(got.Payload, want.Payload) {
+		t.Fatalf("raw payload = %x, want %x", got.Payload, want.Payload)
+	}
+}
