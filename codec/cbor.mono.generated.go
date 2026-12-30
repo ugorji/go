@@ -2621,6 +2621,10 @@ func (d *decoderCborBytes) mustDecode(v interface{}) {
 	d.calls++
 	d.decode(v)
 	d.calls--
+
+	if d.calls == 0 {
+		d.d.readerEnd()
+	}
 }
 
 func (d *decoderCborBytes) Release() {}
@@ -3982,6 +3986,8 @@ func (d *cborDecDriverBytes) init(hh Handle, shared *decoderBase, dec decoderI) 
 	d.init2(dec)
 	return
 }
+
+func (d *cborDecDriverBytes) readerEnd() { d.r.end() }
 
 func (d *cborDecDriverBytes) NumBytesRead() int {
 	return int(d.r.numread())
@@ -6613,6 +6619,10 @@ func (d *decoderCborIO) mustDecode(v interface{}) {
 	d.calls++
 	d.decode(v)
 	d.calls--
+
+	if d.calls == 0 {
+		d.d.readerEnd()
+	}
 }
 
 func (d *decoderCborIO) Release() {}
@@ -7974,6 +7984,8 @@ func (d *cborDecDriverIO) init(hh Handle, shared *decoderBase, dec decoderI) (fp
 	d.init2(dec)
 	return
 }
+
+func (d *cborDecDriverIO) readerEnd() { d.r.end() }
 
 func (d *cborDecDriverIO) NumBytesRead() int {
 	return int(d.r.numread())

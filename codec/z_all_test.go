@@ -371,6 +371,9 @@ func TestCodecSuite(t *testing.T) {
 	//
 	// Most of these steps are optional
 
+	t.Run("TestGH448", TestGH448)
+	t.Run("TestIOReadxbRecording", TestIOReadxbRecording)
+
 	var tt testTimeTracker
 	tt.Elapsed()
 

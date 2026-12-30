@@ -964,6 +964,8 @@ func (d *cborDecDriver[T]) init(hh Handle, shared *decoderBase, dec decoderI) (f
 	return
 }
 
+func (d *cborDecDriver[T]) readerEnd() { d.r.end() }
+
 func (d *cborDecDriver[T]) NumBytesRead() int {
 	return int(d.r.numread())
 }

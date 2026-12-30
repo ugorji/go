@@ -39,6 +39,7 @@ type decReaderI interface {
 	// readn(num uint8) (v [8]byte)
 
 	numread() uint // number of bytes read
+	end()
 
 	// skip any whitespace characters, and return the first non-matching byte
 	skipWhitespace() (token byte)
@@ -164,6 +165,12 @@ func (z *ioDecReader) resetIO(r io.Reader, bufsize int, maxBytesPerRead int, bli
 		z.r = r
 	}
 	z.br, z.rbr = z.r.(io.ByteReader)
+}
+
+func (z *ioDecReader) end() {
+	if !z.bufio && !z.recording {
+		z.buf = z.buf[:0]
+	}
 }
 
 func (z *ioDecReader) numread() uint {
@@ -697,6 +704,8 @@ func (z *bytesDecReader) resetBytes(in []byte) {
 	z.b = in[:len(in):len(in)] // reslicing must not go past capacity
 	z.c = 0
 }
+
+func (z *bytesDecReader) end() {}
 
 func (z *bytesDecReader) numread() uint {
 	return z.c

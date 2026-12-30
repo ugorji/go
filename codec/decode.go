@@ -1422,6 +1422,10 @@ func (d *decoder[T]) mustDecode(v interface{}) {
 	d.calls++
 	d.decode(v)
 	d.calls--
+	// Keep input views valid until the outermost Decode returns.
+	if d.calls == 0 {
+		d.d.readerEnd()
+	}
 }
 
 // Release is a no-op.

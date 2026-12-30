@@ -999,6 +999,8 @@ func (d *msgpackDecDriver[T]) init(hh Handle, shared *decoderBase, dec decoderI)
 	return
 }
 
+func (d *msgpackDecDriver[T]) readerEnd() { d.r.end() }
+
 func (d *msgpackDecDriver[T]) NumBytesRead() int {
 	return int(d.r.numread())
 }
