@@ -2619,6 +2619,10 @@ func (d *decoderSimpleBytes) mustDecode(v interface{}) {
 	d.calls++
 	d.decode(v)
 	d.calls--
+
+	if d.calls == 0 {
+		d.d.readerEnd()
+	}
 }
 
 func (d *decoderSimpleBytes) Release() {}
@@ -3772,6 +3776,8 @@ func (d *simpleDecDriverBytes) init(hh Handle, shared *decoderBase, dec decoderI
 	d.init2(dec)
 	return
 }
+
+func (d *simpleDecDriverBytes) readerEnd() { d.r.end() }
 
 func (d *simpleDecDriverBytes) NumBytesRead() int {
 	return int(d.r.numread())
@@ -6394,6 +6400,10 @@ func (d *decoderSimpleIO) mustDecode(v interface{}) {
 	d.calls++
 	d.decode(v)
 	d.calls--
+
+	if d.calls == 0 {
+		d.d.readerEnd()
+	}
 }
 
 func (d *decoderSimpleIO) Release() {}
@@ -7547,6 +7557,8 @@ func (d *simpleDecDriverIO) init(hh Handle, shared *decoderBase, dec decoderI) (
 	d.init2(dec)
 	return
 }
+
+func (d *simpleDecDriverIO) readerEnd() { d.r.end() }
 
 func (d *simpleDecDriverIO) NumBytesRead() int {
 	return int(d.r.numread())

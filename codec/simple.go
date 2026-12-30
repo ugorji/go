@@ -727,6 +727,8 @@ func (d *simpleDecDriver[T]) init(hh Handle, shared *decoderBase, dec decoderI) 
 	return
 }
 
+func (d *simpleDecDriver[T]) readerEnd() { d.r.end() }
+
 func (d *simpleDecDriver[T]) NumBytesRead() int {
 	return int(d.r.numread())
 }

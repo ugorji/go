@@ -217,7 +217,7 @@ type decDriverI interface {
 
 	reset()
 
-	// atEndOfDecode()
+	readerEnd()
 
 	// nextValueBytes will return the bytes representing the next value in the stream.
 	// It generally will include the last byte read, as that is a part of the next value

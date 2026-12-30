@@ -1044,6 +1044,8 @@ func (d *bincDecDriver[T]) init(hh Handle, shared *decoderBase, dec decoderI) (f
 	return
 }
 
+func (d *bincDecDriver[T]) readerEnd() { d.r.end() }
+
 func (d *bincDecDriver[T]) NumBytesRead() int {
 	return int(d.r.numread())
 }

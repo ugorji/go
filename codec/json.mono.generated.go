@@ -2647,6 +2647,10 @@ func (d *decoderJsonBytes) mustDecode(v interface{}) {
 	d.calls++
 	d.decode(v)
 	d.calls--
+
+	if d.calls == 0 {
+		d.d.readerEnd()
+	}
 }
 
 func (d *decoderJsonBytes) Release() {}
@@ -4164,6 +4168,8 @@ func (d *jsonDecDriverBytes) init(hh Handle, shared *decoderBase, dec decoderI) 
 	d.init2(dec)
 	return
 }
+
+func (d *jsonDecDriverBytes) readerEnd() { d.r.end() }
 
 func (d *jsonDecDriverBytes) NumBytesRead() int {
 	return int(d.r.numread())
@@ -6820,6 +6826,10 @@ func (d *decoderJsonIO) mustDecode(v interface{}) {
 	d.calls++
 	d.decode(v)
 	d.calls--
+
+	if d.calls == 0 {
+		d.d.readerEnd()
+	}
 }
 
 func (d *decoderJsonIO) Release() {}
@@ -8337,6 +8347,8 @@ func (d *jsonDecDriverIO) init(hh Handle, shared *decoderBase, dec decoderI) (fp
 	d.init2(dec)
 	return
 }
+
+func (d *jsonDecDriverIO) readerEnd() { d.r.end() }
 
 func (d *jsonDecDriverIO) NumBytesRead() int {
 	return int(d.r.numread())

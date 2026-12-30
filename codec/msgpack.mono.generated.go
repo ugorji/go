@@ -2620,6 +2620,10 @@ func (d *decoderMsgpackBytes) mustDecode(v interface{}) {
 	d.calls++
 	d.decode(v)
 	d.calls--
+
+	if d.calls == 0 {
+		d.d.readerEnd()
+	}
 }
 
 func (d *decoderMsgpackBytes) Release() {}
@@ -4023,6 +4027,8 @@ func (d *msgpackDecDriverBytes) init(hh Handle, shared *decoderBase, dec decoder
 	d.init2(dec)
 	return
 }
+
+func (d *msgpackDecDriverBytes) readerEnd() { d.r.end() }
 
 func (d *msgpackDecDriverBytes) NumBytesRead() int {
 	return int(d.r.numread())
@@ -6645,6 +6651,10 @@ func (d *decoderMsgpackIO) mustDecode(v interface{}) {
 	d.calls++
 	d.decode(v)
 	d.calls--
+
+	if d.calls == 0 {
+		d.d.readerEnd()
+	}
 }
 
 func (d *decoderMsgpackIO) Release() {}
@@ -8048,6 +8058,8 @@ func (d *msgpackDecDriverIO) init(hh Handle, shared *decoderBase, dec decoderI) 
 	d.init2(dec)
 	return
 }
+
+func (d *msgpackDecDriverIO) readerEnd() { d.r.end() }
 
 func (d *msgpackDecDriverIO) NumBytesRead() int {
 	return int(d.r.numread())

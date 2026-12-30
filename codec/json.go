@@ -1196,6 +1196,8 @@ func (d *jsonDecDriver[T]) init(hh Handle, shared *decoderBase, dec decoderI) (f
 	return
 }
 
+func (d *jsonDecDriver[T]) readerEnd() { d.r.end() }
+
 func (d *jsonDecDriver[T]) NumBytesRead() int {
 	return int(d.r.numread())
 }

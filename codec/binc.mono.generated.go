@@ -2619,6 +2619,10 @@ func (d *decoderBincBytes) mustDecode(v interface{}) {
 	d.calls++
 	d.decode(v)
 	d.calls--
+
+	if d.calls == 0 {
+		d.d.readerEnd()
+	}
 }
 
 func (d *decoderBincBytes) Release() {}
@@ -4077,6 +4081,8 @@ func (d *bincDecDriverBytes) init(hh Handle, shared *decoderBase, dec decoderI) 
 	d.init2(dec)
 	return
 }
+
+func (d *bincDecDriverBytes) readerEnd() { d.r.end() }
 
 func (d *bincDecDriverBytes) NumBytesRead() int {
 	return int(d.r.numread())
@@ -6698,6 +6704,10 @@ func (d *decoderBincIO) mustDecode(v interface{}) {
 	d.calls++
 	d.decode(v)
 	d.calls--
+
+	if d.calls == 0 {
+		d.d.readerEnd()
+	}
 }
 
 func (d *decoderBincIO) Release() {}
@@ -8156,6 +8166,8 @@ func (d *bincDecDriverIO) init(hh Handle, shared *decoderBase, dec decoderI) (fp
 	d.init2(dec)
 	return
 }
+
+func (d *bincDecDriverIO) readerEnd() { d.r.end() }
 
 func (d *bincDecDriverIO) NumBytesRead() int {
 	return int(d.r.numread())
